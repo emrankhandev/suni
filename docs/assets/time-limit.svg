@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-label="Time's up lock screen asking a grown-up for the parent password">
+  <rect width="720" height="300" fill="#e7e7f0"/>
+  <rect width="720" height="300" fill="url(#g)"/>
+  <defs>
+    <radialGradient id="g" cx="50%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#f4f4fb"/>
+      <stop offset="100%" stop-color="#e2e2ee"/>
+    </radialGradient>
+  </defs>
+
+  <text x="360" y="86" text-anchor="middle" font-size="40">&#9200;</text>
+  <text x="360" y="132" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="650" fill="#16161c">Time's up for today</text>
+  <text x="360" y="160" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#61616f">You used all of today's watching time.</text>
+  <text x="360" y="180" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#61616f">Come back tomorrow &#8212; or ask a grown-up.</text>
+
+  <rect x="286" y="206" width="148" height="40" rx="12" fill="#5b6bff"/>
+  <text x="360" y="231" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="650" fill="#ffffff">Parent</text>
+
+  <!-- password hint card -->
+  <rect x="466" y="196" width="216" height="66" rx="14" fill="#ffffff" stroke="#e3e3ea"/>
+  <text x="482" y="216" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#61616f">Requires the parent password</text>
+  <rect x="482" y="226" width="184" height="24" rx="8" fill="#f6f6fa" stroke="#e3e3ea"/>
+  <text x="494" y="243" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" letter-spacing="3" fill="#9b9baa">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-label="Parent area with tabs for Time, Shelves, Add content, Security and Backup">
+  <rect width="720" height="300" fill="#eef0f6"/>
+  <rect x="24" y="20" width="672" height="260" rx="20" fill="#ffffff" stroke="#e3e3ea"/>
+
+  <!-- header -->
+  <circle cx="56" cy="52" r="13" fill="#f0f0f5"/>
+  <path d="M60 46l-6 6 6 6" fill="none" stroke="#4a4a58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="58" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="650" fill="#16161c">Parent area</text>
+  <rect x="600" y="40" width="66" height="26" rx="8" fill="#f0f0f5"/>
+  <text x="633" y="57" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#16161c">Done</text>
+  <line x1="24" y1="78" x2="696" y2="78" stroke="#e3e3ea"/>
+
+  <!-- tabs -->
+  <rect x="48" y="94" width="52" height="26" rx="13" fill="rgba(91,107,255,0.12)"/>
+  <text x="74" y="111" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#5b6bff">Time</text>
+  <text x="128" y="111" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#61616f">Shelves</text>
+  <text x="192" y="111" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#61616f">Add content</text>
+  <text x="286" y="111" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#61616f">Security</text>
+  <text x="352" y="111" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#61616f">Backup</text>
+
+  <!-- panel -->
+  <rect x="48" y="134" width="618" height="126" rx="16" fill="#ffffff" stroke="#e3e3ea"/>
+  <text x="70" y="160" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="650" fill="#16161c">Today's time</text>
+
+  <rect x="70" y="174" width="150" height="52" rx="12" fill="#f6f6fa" stroke="#e3e3ea"/>
+  <text x="84" y="194" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="9" fill="#61616f">USED TODAY</text>
+  <text x="84" y="214" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="650" fill="#16161c">12 min</text>
+
+  <rect x="234" y="174" width="150" height="52" rx="12" fill="#f6f6fa" stroke="#e3e3ea"/>
+  <text x="248" y="194" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="9" fill="#61616f">REMAINING</text>
+  <text x="248" y="214" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="650" fill="#16161c">18 min</text>
+
+  <rect x="398" y="174" width="150" height="52" rx="12" fill="#f6f6fa" stroke="#e3e3ea"/>
+  <text x="412" y="194" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="9" fill="#61616f">DAILY LIMIT</text>
+  <text x="412" y="214" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="650" fill="#16161c">30 min</text>
+
+  <rect x="70" y="240" width="478" height="7" rx="3.5" fill="#e5e5ec"/>
+  <rect x="70" y="240" width="191" height="7" rx="3.5" fill="#5b6bff"/>
+
+  <rect x="568" y="174" width="78" height="34" rx="10" fill="#f0f0f5"/>
+  <text x="607" y="195" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="10" fill="#16161c">+15 min</text>
+</svg>

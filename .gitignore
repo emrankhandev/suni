@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Command Code tooling metadata (taste, local state)
+.commandcode/
+
+# Local seed data
+seed-playlists.json
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Dependencies (none today — this is a zero-dependency static app)
+node_modules/
