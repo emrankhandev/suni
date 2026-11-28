@@ -80,7 +80,9 @@ export function renderTimeUpLock({ onParent }) {
 export function renderSetupWizard({ onComplete }) {
   clearLock();
   const host = root();
-  const state = { step: 0, appName: "Suni", password: "", dailyLimit: 30 };
+  // Starts empty so the placeholder ("e.g. Pebble, Wooble, Marble") is visible.
+  // "Suni" is only the fallback when nothing is typed.
+  const state = { step: 0, appName: "", password: "", dailyLimit: 30 };
 
   const steps = [
     {
@@ -88,20 +90,18 @@ export function renderSetupWizard({ onComplete }) {
       sub: "The name shows at the top of the app. Pick something your kid will recognise — you can change it later in the parent area.",
       render(body, next) {
         const name = el("input.input", { type: "text", placeholder: "e.g. Pebble, Wooble, Marble", maxlength: "40", value: state.appName });
+        const submit = el("button.btn.btn-primary", {
+          type: "button",
+          text: "Continue",
+          onClick: () => {
+            state.appName = name.value.trim().slice(0, 40);
+            next();
+          },
+        });
         body.append(
           el("div.field", el("label", { text: "App name" }), name),
-          el("div.wizard-actions",
-            el("button.btn.btn-primary", {
-              type: "button",
-              text: "Continue",
-              onClick: () => {
-                state.appName = name.value.trim().slice(0, 40);
-                next();
-              },
-            })
-          )
+          el("div.wizard-actions", submit)
         );
-        window.setTimeout(() => { name.focus(); name.select(); }, 50);
       },
     },
     {
@@ -112,25 +112,23 @@ export function renderSetupWizard({ onComplete }) {
         const confirm = el("input.input", { type: "password", autocomplete: "new-password", placeholder: "Type it again" });
         const error = el("div.wizard-field-error");
         pass.dataset.testid = "wizard-password";
+        const submit = el("button.btn.btn-primary", {
+          type: "button",
+          text: "Continue",
+          onClick: async () => {
+            error.textContent = "";
+            if (pass.value.length < 4) { error.textContent = "Use at least 4 characters."; return; }
+            if (pass.value !== confirm.value) { error.textContent = "The two passwords don't match."; return; }
+            state.password = pass.value;
+            next();
+          },
+        });
         body.append(
           el("div.field", el("label", { text: "Password" }), pass),
           el("div.field", el("label", { text: "Confirm password" }), confirm),
           error,
-          el("div.wizard-actions",
-            el("button.btn.btn-primary", {
-              type: "button",
-              text: "Continue",
-              onClick: async () => {
-                error.textContent = "";
-                if (pass.value.length < 4) { error.textContent = "Use at least 4 characters."; return; }
-                if (pass.value !== confirm.value) { error.textContent = "The two passwords don't match."; return; }
-                state.password = pass.value;
-                next();
-              },
-            })
-          )
+          el("div.wizard-actions", submit)
         );
-        window.setTimeout(() => pass.focus(), 50);
       },
     },
     {
@@ -173,9 +171,10 @@ export function renderSetupWizard({ onComplete }) {
       el("div.wizard-shell",
         el("header.wizard-header",
           el("h1.wizard-heading",
-            "Make your kid",
+            "Make your ",
+            el("span.wizard-kid", { text: "kid" }),
             el("br"),
-            "consumer to creator"
+            "Consumer to Creator"
           )
         ),
         el("div.wizard",
@@ -187,6 +186,7 @@ export function renderSetupWizard({ onComplete }) {
       )
     );
     host.replaceChildren(lock);
+
     step.render(body, async () => {
       if (state.step < steps.length - 1) {
         go(state.step + 1);
@@ -200,6 +200,16 @@ export function renderSetupWizard({ onComplete }) {
       clearLock();
       onComplete?.();
     });
+
+    // Guide the eye to the next action, after the step has filled the body.
+    // A text field wins while there is one; on the final (slider) step the
+    // primary button is focused instead, so finishing is a single Enter away.
+    const textField = body.querySelector('input:not([type="range"]):not([type="checkbox"])');
+    const primary = body.querySelector(".wizard-actions .btn-primary");
+    window.setTimeout(() => {
+      if (textField) textField.focus();
+      else primary?.focus();
+    }, 50);
   }
 
   render();

@@ -19,6 +19,7 @@
   --accent-strong: #c9d0ff;
   --accent-soft: rgba(124, 140, 255, 0.16);
   --accent-contrast: #0b0b10;
+  --wizard-kid-shadow: #4b56c9;
   --danger: #ff6b6b;
 
   --fill-1: rgba(255, 255, 255, 0.035);
@@ -92,6 +93,7 @@
     --accent-strong: #3a45c4;
     --accent-soft: rgba(91, 107, 255, 0.12);
     --accent-contrast: #ffffff;
+    --wizard-kid-shadow: #3a45c4;
     --danger: #d64545;
 
     --fill-1: rgba(20, 20, 40, 0.04);
@@ -1440,7 +1442,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 
 .lock-inner { max-width: 460px; width: 100%; }
 
-.lock h1,
+/* Lock screens only. The setup wizard's heading is also an <h1> inside .lock,
+   so it is excluded here to keep its own (larger) sizing. */
+.lock > .lock-inner > h1,
 .lock .lock-title {
   font-size: 32px;
   margin: 0 0 10px;
@@ -1504,12 +1508,29 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 }
 
 .wizard-heading {
-  font-size: 42px;
+  font-size: 44px;
   font-weight: 700;
   margin: 0;
-  color: var(--accent);
   letter-spacing: -0.025em;
-  line-height: 1.15;
+  line-height: 1.12;
+  /* The exact gradient from the app's logo mark. */
+  background: linear-gradient(140deg, #7c8cff, #b06bff 55%, #ff7c9c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* "kid" as a retro button: tilted, chunky radius, hard offset shadow. */
+.wizard-kid {
+  display: inline-block;
+  transform: rotate(-6deg);
+  transform-origin: 50% 80%;
+  padding: 0.02em 0.2em 0.06em;
+  border-radius: 0.22em;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  /* Solid offset shadow reads as a pressed-in retro label. */
+  box-shadow: 0.055em 0.055em 0 var(--wizard-kid-shadow);
 }
 
 .wizard { max-width: 460px; margin: 0 auto; width: 100%; }
@@ -1573,7 +1594,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .shelf-title { font-size: 20px; }
   .shelf-count { font-size: 12px; margin-left: 6px; }
   .shelf-seeall { font-size: 12px; padding: 6px 10px; }
-  .wizard-heading { font-size: 34px; }
+  .wizard-heading { font-size: 32px; }
   .wizard-title { font-size: 21px; }
   .wizard-header { margin-bottom: 26px; }
   .brand { font-size: 16px; gap: 7px; }
