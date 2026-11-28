@@ -801,7 +801,7 @@ function renderSecurityPanel(rerender, closeParent) {
   nameSection.appendChild(el("h2", { text: "App name" }));
   nameSection.appendChild(el("p.section-sub", { text: "Shows at the top of the app and in the browser tab." }));
 
-  const nameInput = el("input.input", { type: "text", value: lib.settings.appName || "Suni", maxlength: "40" });
+  const nameInput = el("input.input", { type: "text", value: lib.settings.appName || "Pebble", maxlength: "40" });
   const nameError = el("div.field-error");
   nameSection.appendChild(
     el("form", {

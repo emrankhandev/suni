@@ -26,7 +26,7 @@ The first time you open the app, it walks you through three short steps.
 
 ### Step 1 — Name the app
 
-Type the name your child will see at the top (for example "Suni" or "Kids TV").
+Type the name your child will see at the top (for example "Pebble" or "Kids TV").
 You can change it later anytime.
 
 ![Setup wizard](assets/setup.svg)

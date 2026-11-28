@@ -1,0 +1,340 @@
+/* Shared styles for both editions of the handbook (English and Bangla).
+   Directed at parents, so: large text, one idea per step, generous spacing. */
+
+:root {
+  --ink: #16161c;
+  --ink-soft: #55555f;
+  --ink-faint: #8a8a99;
+  --line: #e2e2ea;
+  --paper: #ffffff;
+  --tint: #f5f5fa;
+  --accent: #5b6bff;
+  --accent-soft: #eef0ff;
+  --accent-line: #dfe2ff;
+  --accent-text: #3f4bd0;
+  --brand-a: #7c8cff;
+  --brand-b: #b06bff;
+  --brand-c: #ff7c9c;
+  --warn-bg: #fff8e8;
+  --warn-line: #e8c063;
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Bangla needs a font with proper conjunct shaping; Noto Sans Bengali first. */
+:lang(bn) {
+  --font: "Noto Sans Bengali", "Hind Siliguri", "Kohinoor Bangla", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--tint);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.book { max-width: 780px; margin: 0 auto; padding: 36px 20px 92px; }
+
+.page {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 52px 56px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 34px rgba(20, 20, 40, 0.05);
+}
+
+/* ---------- Cover ---------- */
+
+.cover { text-align: center; padding: 84px 56px 72px; }
+
+.cover-mark {
+  width: 76px; height: 76px;
+  margin: 0 auto 26px;
+  border-radius: 22px;
+  background: linear-gradient(140deg, var(--brand-a), var(--brand-b) 55%, var(--brand-c));
+  display: grid; place-items: center;
+  box-shadow: 0 12px 32px rgba(124, 140, 255, 0.38);
+}
+.cover-mark svg { width: 34px; height: 34px; fill: #fff; }
+
+.cover .kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 18px;
+}
+
+.cover h1 {
+  font-size: 38px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+  letter-spacing: -0.03em;
+  background: linear-gradient(140deg, var(--brand-a), var(--brand-b) 55%, var(--brand-c));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cover .tagline {
+  font-size: 18px;
+  color: var(--ink-soft);
+  max-width: 34ch;
+  margin: 0 auto 32px;
+}
+
+/* The four promises, answered before the reader asks. */
+.pledges {
+  list-style: none;
+  margin: 0 auto 30px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 30rem;
+}
+
+.pledges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+
+.pledges svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  flex: 0 0 auto;
+}
+
+.cover-rule {
+  width: 58px; height: 3px;
+  margin: 0 auto 28px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--brand-a), var(--brand-c));
+}
+
+.cover-meta { font-size: 13px; color: var(--ink-faint); line-height: 1.9; margin: 0; }
+
+/* ---------- Headings ---------- */
+
+.part {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 29px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.page-sub {
+  color: var(--ink-faint);
+  font-size: 15px;
+  margin: 0 0 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  margin: 32px 0 8px;
+}
+
+p { margin: 0 0 14px; }
+
+/* ---------- Contents ---------- */
+
+.toc { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.toc li {
+  counter-increment: toc;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dotted var(--line);
+}
+.toc li:last-child { border-bottom: 0; }
+.toc li::before {
+  content: counter(toc);
+  font-family: var(--mono); font-size: 12px;
+  color: var(--accent); min-width: 18px;
+}
+.toc .t { font-weight: 600; }
+
+/* ---------- Numbered steps ---------- */
+
+ol.steps { list-style: none; counter-reset: step; margin: 0 0 20px; padding: 0; }
+
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 20px 46px;
+}
+
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 1px;
+  width: 29px; height: 29px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 13px; font-weight: 700;
+  display: grid; place-items: center;
+}
+
+ol.steps > li:last-child { padding-bottom: 0; }
+ol.steps strong { font-weight: 650; }
+
+ul.dot { list-style: none; margin: 0 0 18px; padding: 0; }
+ul.dot li { position: relative; padding: 0 0 9px 22px; }
+ul.dot li::before {
+  content: ""; position: absolute; left: 4px; top: 11px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); opacity: 0.55;
+}
+
+/* ---------- UI labels ---------- */
+
+.ui {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-line);
+  white-space: nowrap;
+}
+
+/* ---------- Callouts ---------- */
+
+.hl {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 13px 17px;
+  border-radius: 0 10px 10px 0;
+  margin: 0 0 18px;
+  font-size: 15.5px;
+}
+
+.warn {
+  border-left: 3px solid var(--warn-line);
+  background: var(--warn-bg);
+  padding: 13px 17px;
+  border-radius: 0 10px 10px 0;
+  margin: 0 0 18px;
+  font-size: 15.5px;
+}
+.warn strong, .hl strong { display: block; margin-bottom: 3px; }
+
+/* ---------- Figures ---------- */
+
+figure { margin: 22px 0 26px; }
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--tint);
+}
+figcaption {
+  margin-top: 9px;
+  font-size: 13px;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+/* ---------- Tables ---------- */
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 15.5px; }
+th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--ink-faint); font-weight: 600;
+}
+tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- Language switch ---------- */
+
+.switch {
+  display: flex; gap: 8px;
+  justify-content: center;
+  margin: 0 0 22px;
+  font-size: 13px;
+}
+.switch a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.switch a[aria-current="page"] {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  font-weight: 600;
+}
+
+/* ---------- Print ---------- */
+
+@page { size: A4; margin: 15mm; }
+
+@media print {
+  body { background: #fff; font-size: 11.5pt; line-height: 1.5; }
+  .book { max-width: none; padding: 0; }
+  /* The language switch is web-only. */
+  .switch { display: none; }
+  .page {
+    border: 0; border-radius: 0; box-shadow: none;
+    padding: 0;
+    margin: 0;
+    page-break-after: always; break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .cover { padding: 34mm 0 0; }
+  h2 { font-size: 19pt; page-break-after: avoid; break-after: avoid; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  figure, table, .hl, .warn, ol.steps > li { page-break-inside: avoid; break-inside: avoid; }
+
+  /* background-clip: text does not survive PDF conversion — Chrome paints the
+     element box instead of clipping to the glyphs. Fall back to solid ink. */
+  .cover h1 {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--accent-text);
+  }
+
+  .cover-mark, .ui, .hl, .warn {
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+}

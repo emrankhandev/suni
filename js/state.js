@@ -19,7 +19,7 @@ function defaults() {
     version: SCHEMA_VERSION,
     auth: null,
     settings: {
-      appName: "Suni",
+      appName: "Pebble",
       dailyLimitMinutes: 30,
       idleLockMinutes: 10,
       warnAtMinutes: [5, 1],
@@ -50,7 +50,7 @@ export function normalizeLibrary(raw) {
     ...base.settings,
     ...(isPlainObject(raw.settings) ? raw.settings : {}),
   };
-  merged.settings.appName = String(merged.settings.appName || "").trim().slice(0, 40) || "Suni";
+  merged.settings.appName = String(merged.settings.appName || "").trim().slice(0, 40) || "Pebble";
   merged.settings.dailyLimitMinutes = clampNumber(merged.settings.dailyLimitMinutes, 5, 180, 30);
   merged.settings.idleLockMinutes = clampNumber(merged.settings.idleLockMinutes, 0, 60, 10);
   merged.settings.holdToResumeMs = clampNumber(merged.settings.holdToResumeMs, 500, 5000, 1500);
@@ -197,7 +197,7 @@ export function resetDayIfNeeded() {
 }
 
 export function appName() {
-  return getLibrary().settings.appName || "Suni";
+  return getLibrary().settings.appName || "Pebble";
 }
 
 export function dailyBudgetMs() {

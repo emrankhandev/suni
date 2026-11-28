@@ -81,7 +81,7 @@ export function renderSetupWizard({ onComplete }) {
   clearLock();
   const host = root();
   // Starts empty so the placeholder ("e.g. Pebble, Wooble, Marble") is visible.
-  // "Suni" is only the fallback when nothing is typed.
+  // "Pebble" is only the fallback when nothing is typed.
   const state = { step: 0, appName: "", password: "", dailyLimit: 30 };
 
   const steps = [
@@ -194,7 +194,7 @@ export function renderSetupWizard({ onComplete }) {
       }
       await setPassword(state.password);
       const lib = getLibrary();
-      lib.settings.appName = state.appName || "Suni";
+      lib.settings.appName = state.appName || "Pebble";
       lib.settings.dailyLimitMinutes = state.dailyLimit;
       save({ immediate: true });
       clearLock();

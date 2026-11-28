@@ -1,6 +1,6 @@
 {
-  "name": "Suni",
-  "short_name": "Suni",
+  "name": "Pebble",
+  "short_name": "Pebble",
   "description": "A calm, closed video player for kids — parents pick the videos and the daily time limit.",
   "start_url": "./",
   "scope": "./",
@@ -8,7 +8,11 @@
   "orientation": "any",
   "background_color": "#0a0a0d",
   "theme_color": "#0a0a0d",
-  "categories": ["education", "entertainment", "kids"],
+  "categories": [
+    "education",
+    "entertainment",
+    "kids"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -28,5 +32,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "version": "1.0.0"
 }

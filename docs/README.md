@@ -70,7 +70,7 @@ on every load so older or hand-edited data can't break the app.
   version: 1,
   auth: { algo, iterations, salt, hash, failed, lockedUntil } | null,
   settings: {
-    appName: "Suni",              // shown in the header, drawer, tab title
+    appName: "Pebble",              // shown in the header, drawer, tab title
     dailyLimitMinutes: 30,        // 5–180
     idleLockMinutes: 10,          // 0 = off
     warnAtMinutes: [5, 1],        // toast thresholds

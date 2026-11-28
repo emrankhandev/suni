@@ -28,7 +28,7 @@ The wizard is three steps with a progress indicator:
 
 | Step | What it asks | Notes |
 | --- | --- | --- |
-| 1 | **App name** | Defaults to "Suni"; max 40 characters; can be changed later in the parent area |
+| 1 | **App name** | Defaults to "Pebble"; max 40 characters; can be changed later in the parent area |
 | 2 | **Parent password** | Minimum 4 characters, entered twice |
 | 3 | **Daily limit** | Slider, 5–120 minutes, default 30 |
 

@@ -1,5 +1,5 @@
 /* App-shell cache. Bump CACHE when the shell changes so clients pick it up. */
-const CACHE = "suni-shell-v1";
+const CACHE = "pebble-shell-v1";
 
 const SHELL = [
   "./",
@@ -19,6 +19,7 @@ const SHELL = [
   "js/playlist.js",
   "js/state.js",
   "js/timer.js",
+  "js/version.js",
   "js/youtube.js",
   "js/views/cards.js",
   "js/views/drawer.js",

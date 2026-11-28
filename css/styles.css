@@ -71,6 +71,8 @@
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
   --focus: 0 0 0 3px rgba(124, 140, 255, 0.6);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Small technical text: version numbers, link labels. */
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: light) {
@@ -401,6 +403,73 @@ img { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+/* Pinned to the bottom of the drawer, under the playlist list. */
+.drawer-foot {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding: 6px 8px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.drawer-about {
+  padding: 4px 12px 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.drawer-about[hidden] { display: none; }
+
+.drawer-about p { margin: 0 0 8px; }
+
+.drawer-about-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.drawer-about-list li {
+  position: relative;
+  padding: 0 0 4px 14px;
+}
+
+.drawer-about-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 8px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+/* Availability + version, quieter than the promises above. */
+.drawer-about-note {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.drawer-about-note p {
+  margin: 0 0 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.drawer-about-note p.drawer-about-version {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--credit);
+  letter-spacing: 0.02em;
+}
+
+/* Credit sits inside the About panel, so it appears only when that is open. */
+.drawer-credit {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
 }
 
 .drawer-item {

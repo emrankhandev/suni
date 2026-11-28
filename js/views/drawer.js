@@ -1,4 +1,5 @@
 import { el, ICONS, svg } from "../dom.js";
+import { APP_VERSION } from "../version.js";
 
 /**
  * Overlay drawer listing every playlist.
@@ -57,6 +58,53 @@ export function mountDrawer({ library, activeShelfId = null, onOpenShelf, onHome
     );
   }
 
+  // About panel: what this app is, plus the same credit shown in the parent
+  // area. The credit lives inside this panel, so it only appears when About is
+  // open.
+  const aboutBody = el("div.drawer-about", { id: "drawer-about-body", hidden: true },
+    el("p", {
+      text: "A small video player you fill yourself. You choose the videos and the daily time limit; your child sees only those, with no recommendations and no way out into YouTube.",
+    }),
+    el("ul.drawer-about-list",
+      el("li", { text: "No login, no account" }),
+      el("li", { text: "Nothing collected or sent anywhere" }),
+      el("li", { text: "Everything stays in this browser" })
+    ),
+    el("div.drawer-about-note",
+      el("p", { text: "Available as a PWA for now. A mobile app is coming soon." }),
+      el("p.drawer-about-version", { text: `Version ${APP_VERSION}` })
+    ),
+    el("div.drawer-credit",
+      el("a.parent-credit-link", {
+        href: "https://emrankhan.dev/",
+        target: "_blank",
+        rel: "noopener noreferrer",
+        "aria-label": "Built with love by Emran Khan — emrankhan.dev",
+      },
+        el("span", { text: "Built with" }),
+        svg(ICONS.heart),
+        el("span", { text: "by" }),
+        el("span.parent-credit-name", { text: "Emran Khan" })
+      )
+    )
+  );
+
+  const aboutToggle = el("button.drawer-item", {
+    type: "button",
+    "aria-expanded": "false",
+    "aria-controls": "drawer-about-body",
+    onClick: (event) => {
+      const next = aboutBody.hidden;
+      aboutBody.hidden = !next;
+      event.currentTarget.setAttribute("aria-expanded", next ? "true" : "false");
+    },
+  },
+    el("span.drawer-icon", svg(ICONS.info)),
+    el("span.drawer-label", { text: "About" })
+  );
+
+  const foot = el("div.drawer-foot", aboutToggle, aboutBody);
+
   const trigger = el("button.menu-btn", {
     type: "button",
     "aria-label": "Open menu",
@@ -74,9 +122,10 @@ export function mountDrawer({ library, activeShelfId = null, onOpenShelf, onHome
   },
     el("div.drawer-head",
       el("div.brand-mark", svg(ICONS.play)),
-      el("span.drawer-title", { text: library.settings.appName || "Suni" })
+      el("span.drawer-title", { text: library.settings.appName || "Pebble" })
     ),
-    nav
+    nav,
+    foot
   );
 
   const backdrop = el("div.drawer-backdrop", { onClick: () => close() });

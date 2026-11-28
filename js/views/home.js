@@ -146,7 +146,7 @@ export function renderHome({ library, onOpenVideo, onOpenPlaylist, onSeeAll, onO
   app.appendChild(
     el("header.home-header",
       drawer.trigger,
-      el("div.brand", el("div.brand-mark", svg(ICONS.play)), el("span", { text: library.settings.appName || "Suni" })),
+      el("div.brand", el("div.brand-mark", svg(ICONS.play)), el("span", { text: library.settings.appName || "Pebble" })),
       el("div.header-right", searchBar, el("button.parent-btn", { type: "button", text: "Parent", onClick: onOpenParent }))
     )
   );

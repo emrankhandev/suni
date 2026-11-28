@@ -1,8 +1,8 @@
-# Suni
+# Pebble
 
 **A calm, parent-curated video player for kids.**
 
-Suni gives a child a small, closed set of videos a grown-up chose, inside a daily
+Pebble gives a child a small, closed set of videos a grown-up chose, inside a daily
 time budget. No feed, no recommendations, no comments, and no way out of the video
 and into YouTube.
 
@@ -10,7 +10,7 @@ No dependencies, no build step, no backend, no account. It is static files and a
 browser, and everything stays on your device.
 
 <p align="center">
-  <img src="docs/assets/app-home-dark.jpg" alt="Suni home screen in dark mode: a shelf of Mars videos from SciShow Kids and a shelf of Feelings and Emotions videos from Khan Academy Kids" width="880">
+  <img src="docs/assets/app-home-dark.jpg" alt="Pebble home screen in dark mode: a shelf of Mars videos from SciShow Kids and a shelf of Feelings and Emotions videos from Khan Academy Kids" width="880">
 </p>
 
 ---
@@ -21,7 +21,7 @@ YouTube's interface is built for endless browsing. For a young child that surfac
 is too big and too sticky: autoplay-next, a suggested-video wall, comments, and
 one tap from everything else on the platform.
 
-Suni inverts that. The library is *closed* — search only ever matches videos you
+Pebble inverts that. The library is *closed* — search only ever matches videos you
 already added — and the time budget is enforced on the device, counting only the
 seconds a video is actually playing. It behaves like a TV channel: a fixed set of
 approved shows, a time limit, and a friendly screen when the limit is spent.
@@ -103,7 +103,7 @@ leaving the tab cannot inflate the budget.
 inside a cross-origin iframe, so no CSS or embed parameter removes it. Single
 videos stop about two seconds before the end and an opaque layer covers the frame.
 A transparent shield also swallows clicks, so nothing inside YouTube's player is
-tappable — Suni provides its own progress bar and transport instead.
+tappable — Pebble provides its own progress bar and transport instead.
 
 ### Accessibility
 
@@ -121,7 +121,7 @@ Static hosting only — no build command and no output transformation.
   `nosniff` and referrer headers.
 - **Netlify** — publish directory `.`, no build command.
 
-When the app shell changes, bump `CACHE` in `sw.js` (`suni-shell-v1` → `v2`) so
+When the app shell changes, bump `CACHE` in `sw.js` (`pebble-shell-v1` → `v2`) so
 installed copies update.
 
 ### Debug mode
@@ -144,7 +144,7 @@ __kva.resetAll()            // wipe and reload
   or unavailable; when that happens the app leaves the shelf as it is.
 - The parent password deters a child. It is not protection against someone with
   developer tools.
-- An installed copy keeps the manifest name ("Suni") even if you rename the app
+- An installed copy keeps the manifest name ("Pebble") even if you rename the app
   inside it. Reinstall to change the home-screen label.
 
 ---
