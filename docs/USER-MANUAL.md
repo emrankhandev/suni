@@ -22,7 +22,7 @@ It all happens inside this one app on this one device. Nothing is sent anywhere.
 
 ## Part 1 — Setting it up the first time
 
-The first time you open the app, it walks you through four short steps.
+The first time you open the app, it walks you through three short steps.
 
 ### Step 1 — Name the app
 
@@ -53,12 +53,8 @@ Thirty minutes is a good starting point.
 The clock only counts **while a video is actually playing**. Browsing around does not
 use up time.
 
-### Step 4 — Name your first shelf
-
-A "shelf" is a row of videos — like one shelf in a library. You might name it
-"Cartoons", "Songs", or "Animals".
-
-Press **Finish setup** and you're in.
+Press **Finish setup** and you're in. You'll land on an empty home screen — that's
+expected. Next you'll make a shelf and add videos to it.
 
 ---
 

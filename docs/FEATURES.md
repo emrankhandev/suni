@@ -24,20 +24,19 @@ Contents
 Shown once, when no parent password exists yet. Implemented in
 `js/views/locks.js` (`renderSetupWizard`), and gated by `requireSetup()`.
 
-The wizard is four steps with a progress indicator:
+The wizard is three steps with a progress indicator:
 
 | Step | What it asks | Notes |
 | --- | --- | --- |
-| 1 | **App name** | Defaults to "Suni"; max 40 characters; can be changed later |
+| 1 | **App name** | Defaults to "Suni"; max 40 characters; can be changed later in the parent area |
 | 2 | **Parent password** | Minimum 4 characters, entered twice |
 | 3 | **Daily limit** | Slider, 5–120 minutes, default 30 |
-| 4 | **First shelf** | A name for the starting shelf (e.g. "Animals") |
 
 ![Setup wizard](assets/setup.svg)
 
 Finishing the wizard writes the password, saves the app name and daily limit, and
-creates the first shelf. The parent session is then already unlocked, so a parent can
-add content straight away.
+drops the parent straight onto the kid home screen. No shelf is created — an empty
+screen invites the grown-up to add one from the Parent area.
 
 ---
 
@@ -127,8 +126,8 @@ message rather than a blank page.
 ## 6. Parent area
 
 `js/views/parent.js` (`openParentPanel`). Reached from the header "Parent" button or
-the "Parent" button on a lock screen. Requires the parent password unless the session
-is already unlocked.
+the "Parent" button on a lock screen. Always asks for the parent password — the
+area is never left unlocked between visits.
 
 ![Parent area](assets/parent-area.svg)
 
@@ -179,8 +178,8 @@ covered by the time limit.
 - A `djb2` fallback path exists for non-secure contexts where `crypto.subtle` is absent.
 - **Lockout:** after 5 wrong attempts the wait doubles (30 s, 60 s, … up to 5 min).
 - Comparison is constant-time over the derived bytes.
-- The parent session is unlocked per browser tab (`sessionStorage`), so the area
-  re-prompts in a fresh tab.
+- The password is required every time the parent area opens; nothing is left
+  unlocked between visits.
 - Password changes verify the current password first.
 
 ---
