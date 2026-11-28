@@ -10,7 +10,7 @@ No dependencies, no build step, no backend, no account. It is static files and a
 browser, and everything stays on your device.
 
 <p align="center">
-  <img src="docs/assets/app-home-dark.jpg" alt="Suni home screen: rows of approved cartoons, songs and a playlist, with a search field and a Parent button" width="880">
+  <img src="docs/assets/app-home-dark.jpg" alt="Suni home screen in dark mode: a shelf of Mars videos from SciShow Kids and a shelf of Feelings and Emotions videos from Khan Academy Kids" width="880">
 </p>
 
 ---
@@ -31,24 +31,24 @@ approved shows, a time limit, and a friendly screen when the limit is spent.
 ## What you get
 
 - **A closed library.** Shelves and playlists you approve. Nothing else exists.
-- **A daily time limit.** Counts only while a video plays. Pausing doesn't spend it.
+- **A daily time limit.** Counts only while a video plays, so pausing costs nothing.
 - **An idle lock.** "Still there?" after inactivity, so a forgotten tablet doesn't
-  watch alone.
-- **A password-protected parent area.** Time, shelves, adding content, security,
-  backup — behind one password.
-- **Installable.** Add to a home screen as an app; the interface works offline.
+  keep watching alone.
+- **A password-protected parent area.** Time, shelves, adding content, security and
+  backup, all behind one password.
+- **Installable.** Add it to a home screen as an app; the interface works offline.
 - **Light and dark.** Follows your device setting.
 
 <p align="center">
-  <img src="docs/assets/app-parent-dark.jpg" alt="The parent area, showing today's time budget, the daily limit slider, and extra-time controls" width="880">
+  <img src="docs/assets/app-parent-dark.jpg" alt="The parent area, showing today's time budget, the daily limit slider and extra-time controls" width="880">
 </p>
 
 ---
 
 ## Try it
 
-You need one thing: a way to serve static files. Python is already on macOS and
-most Linux systems.
+You need one thing: something to serve static files. Python is already on macOS
+and most Linux systems.
 
 ```bash
 python3 -m http.server 8000
@@ -56,19 +56,18 @@ python3 -m http.server 8000
 ```
 
 On first launch a three-step wizard runs: **name the app → choose a parent
-password → pick a daily limit**. After that, open **Parent → Add content** to add
-your first videos.
+password → pick a daily limit**. Then open **Parent → Add content** to add videos.
 
-> Use `http://localhost` or HTTPS rather than opening `index.html` directly.
-> The password hashing needs a secure context, which `file://` does not provide.
+> Use `http://localhost` or HTTPS rather than opening `index.html` directly. The
+> password hashing needs a secure context, which `file://` does not provide.
 
 ### Adding videos
 
-1. **Parent → Shelves → Add a shelf**, and give it a name ("Cartoons", "Songs").
-2. **Parent → Add content**, paste one or more YouTube links, choose the shelf.
-3. A playlist or channel link becomes its own shelf instead.
+1. **Parent → Shelves → Add a shelf**, and name it after a subject or a channel.
+2. **Parent → Add content**, paste one or more YouTube links, pick the shelf.
+3. A playlist or channel link becomes a shelf of its own instead.
 
-Once a shelf has videos it appears on the home screen automatically.
+A shelf shows up on the home screen as soon as it has videos in it.
 
 ---
 
@@ -91,32 +90,31 @@ index.html
         └── js/backup.js   export / import / merge
 ```
 
-`localStorage` holds everything under one key, `kva.library.v1`, normalized on
-every load so older data can't break the app. There is no server to corrupt and
-nothing to migrate elsewhere.
+Everything lives in `localStorage` under one key, normalized on every load so older
+data can't break the app. There is no server to corrupt and nothing to migrate.
 
 ### Two decisions worth knowing
 
 **Time is credited by the player, not the clock.** `PlayerBridge` reads YouTube's
-own `currentTime` over `postMessage`, so pausing, buffering, seeking backwards, or
+own `currentTime` over `postMessage`, so pausing, buffering, seeking backwards or
 leaving the tab cannot inflate the budget.
 
 **The end screen is hidden, not styled.** YouTube's "more videos" wall is painted
 inside a cross-origin iframe, so no CSS or embed parameter removes it. Single
-videos are stopped about two seconds before the end, and an opaque layer covers
-the frame. A transparent shield also swallows clicks, so nothing inside YouTube's
-player is tappable — Suni supplies its own progress bar and transport instead.
+videos stop about two seconds before the end and an opaque layer covers the frame.
+A transparent shield also swallows clicks, so nothing inside YouTube's player is
+tappable — Suni provides its own progress bar and transport instead.
 
 ### Accessibility
 
 Every control is a real button or link. The parent area is a dialog with focus
 trapping, `Esc` to close, and focus restored on exit. Tabs respond to arrow keys,
 Home and End. The hold-to-resume control accepts a single keypress, since holding a
-key for a precise duration is not a reasonable ask for a screen-reader user.
+key for a precise duration is not a reasonable ask of a screen-reader user.
 
 ### Deploy
 
-Static hosting only — no build command, no output transformation.
+Static hosting only — no build command and no output transformation.
 
 - **Vercel** — import the repo, preset **Other**, build command empty, output `.`.
   `vercel.json` sets the manifest MIME type, keeps `sw.js` uncached, and adds
@@ -140,10 +138,10 @@ __kva.resetAll()            // wipe and reload
 
 ## Good to know
 
-- Data lives in this browser on this device. Clearing site data erases the
-  library, so export a backup first (**Parent → Backup**).
-- Playlist and channel imports rely on public Invidious-style APIs. They can be
-  slow or unavailable; when that happens the app leaves the shelf as it is.
+- Data lives in this browser on this device. Clearing site data erases the library,
+  so export a backup first (**Parent → Backup**).
+- Playlist and channel imports rely on public Invidious-style APIs. They can be slow
+  or unavailable; when that happens the app leaves the shelf as it is.
 - The parent password deters a child. It is not protection against someone with
   developer tools.
 - An installed copy keeps the manifest name ("Suni") even if you rename the app

@@ -44,7 +44,7 @@ screen invites the grown-up to add one from the Parent area.
 
 `js/views/home.js` (`renderHome`). This is what the child sees.
 
-![Home screen](assets/home.svg)
+![Home screen](assets/app-home-dark.jpg)
 
 **Header.** A menu button, the app brand (name + play mark), a search field, and a
 "Parent" button — all on one compact row. On phones the search field collapses to an

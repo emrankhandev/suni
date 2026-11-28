@@ -193,6 +193,11 @@ img { display: block; max-width: 100%; }
   gap: 6px;
   margin-bottom: 28px;
   min-height: 34px;
+  /* Pull each end glyph back to the content edge: the controls are wider than
+     the icons they hold, and their glyphs must line up with the shelf titles
+     and "See all" below. */
+  margin-left: -5px;
+  margin-right: -5px;
 }
 
 .brand {
@@ -535,8 +540,8 @@ img { display: block; max-width: 100%; }
   grid-auto-columns: min(var(--card-w), 82vw);
   gap: 16px;
   overflow-x: auto;
-  padding: 4px 4px 14px;
-  margin: 0 -4px;
+  padding: 4px 0 14px;
+  margin: 0;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--surface-3) transparent;
@@ -1577,7 +1582,15 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .player-top { padding: 12px 14px 28px; }
 
   /* Header: menu, brand, then search icon and Parent on the right */
-  .home-header { position: relative; gap: 4px; min-height: 30px; margin-bottom: 18px; }
+  .home-header {
+    position: relative;
+    gap: 4px;
+    min-height: 30px;
+    margin-bottom: 18px;
+    /* Same edge alignment as the shelf titles below. */
+    margin-left: -5px;
+    margin-right: -6px;
+  }
 
   .search-bar {
     flex: 0 0 auto;
